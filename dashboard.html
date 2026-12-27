@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rescue Command Dashboard</title>
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+  <header class="d-top">
+    <div class="d-brand">
+      <span class="d-logo" aria-hidden="true">SOS</span>
+      <div>
+        <h1>Rescue Command Dashboard</h1>
+        <p>Border-Belt SOS · live feed from offline queue &amp; mesh relay</p>
+      </div>
+    </div>
+    <div class="d-status">
+      <span class="pill" id="livePill">● CONNECTING</span>
+      <span class="clock" id="clock">--:--:--</span>
+      <a class="d-link" href="./index.html">← SOS App</a>
+    </div>
+  </header>
+
+  <main class="d-main">
+    <section class="d-stats" aria-label="Summary">
+      <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-label">SOS Received</span></div>
+      <div class="stat"><span class="stat-num" id="statMesh">0</span><span class="stat-label">Via Mesh Relay</span></div>
+      <div class="stat"><span class="stat-num" id="statVoice">0</span><span class="stat-label">Voice Notes</span></div>
+      <div class="stat"><span class="stat-num" id="statLast">--:--</span><span class="stat-label">Last SOS Time</span></div>
+    </section>
+
+    <p class="d-help">Keep the SOS app open in another tab of this browser (a phone tab, or a phone on the same Wi-Fi with the relay server running). Each SOS appears here the moment it arrives and is marked <strong>DELIVERED</strong> back to the sender.</p>
+
+    <section id="dList" class="d-list" aria-live="polite"></section>
+  </main>
+
+  <script src="./js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Border-Belt SOS</title>
+  <meta name="description" content="Offline SOS, mesh relay, first-aid guide and emergency helplines for Poonch, Rajouri and the border belts.">
+  <meta name="theme-color" content="#d81f2a">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">SOS</span>
+      <div class="brand-text">
+        <strong data-i18n="appName">Border-Belt SOS</strong>
+        <span data-i18n="tagline">Offline SOS · Mesh Relay · First Aid</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="demo-switch" title="Simulate offline + mesh relay">
+        <input type="checkbox" id="demoToggle" role="switch" aria-label="Simulate offline and mesh relay">
+        <span class="switch-ui" aria-hidden="true"></span>
+        <span class="demo-text" data-i18n="demo">Demo</span>
+      </label>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Light / dark mode" data-i18n-aria="theme">
+        <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
+      </button>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+      <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+      <button type="button" data-lang="hi" aria-pressed="false">हिंदी</button>
+      <button type="button" data-lang="doi" aria-pressed="false">डोगरी</button>
+    </div>
+  </header>
+
+  <div id="netBanner" class="banner banner-offline" role="status" aria-live="polite">
+    <span class="banner-ico" aria-hidden="true">📴</span>
+    <span id="bannerText"></span>
+  </div>
+
+  <main id="main">
+    <!-- ================= SOS HOME ================= -->
+    <section id="view-sos" class="view active" aria-label="SOS">
+      <div class="home-grid">
+        <div class="home-left">
+          <section class="sos-zone">
+            <button id="sosBtn" class="sos-btn" type="button" aria-label="SOS - press for help">
+              <span class="sos-word">SOS</span>
+              <span class="sos-press" data-i18n="sosPress">PRESS FOR HELP</span>
+            </button>
+          </section>
+
+          <section class="cats">
+            <h2 class="section-label" id="catPrompt" data-i18n="catPrompt">What is the emergency?</h2>
+            <div class="cat-grid" role="group" aria-labelledby="catPrompt">
+              <button type="button" class="cat" data-cat="medical" aria-pressed="true">
+                <span class="cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>
+                <span class="cat-name" data-i18n="catMedical">Medical</span>
+              </button>
+              <button type="button" class="cat" data-cat="disaster" aria-pressed="false">
+                <span class="cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 14.5l5.5-7 3.5 4.5 3-3.5 7 6"/><path d="M2.5 19c2 0 2 1.4 4 1.4s2-1.4 4-1.4 2 1.4 4 1.4 2-1.4 4-1.4 2 1.4 3.5 1.4"/></svg></span>
+                <span class="cat-name" data-i18n="catDisaster">Landslide / Flood</span>
+              </button>
+              <button type="button" class="cat" data-cat="fire" aria-pressed="false">
+                <span class="cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5c1 3.2 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2.2-4.2 0 1.2.8 2.2 1.8 2.2 0-3 .2-5.2 1-8z"/></svg></span>
+                <span class="cat-name" data-i18n="catFire">Security / Fire</span>
+              </button>
+              <button type="button" class="cat" data-cat="trapped" aria-pressed="false">
+                <span class="cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 7.5L21.5 4.5v3.8L2.5 11.5z"/><circle cx="12" cy="15" r="2"/><path d="M7.5 21.5c0-2.8 2-4.6 4.5-4.6s4.5 1.8 4.5 4.6"/></svg></span>
+                <span class="cat-name" data-i18n="catTrapped">Trapped</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="voice-zone">
+            <button id="micBtn" class="mic-btn" type="button">
+              <span class="mic-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span>
+              <span class="mic-text">
+                <strong id="micLabel" data-i18n="voiceHold">Hold to record voice note</strong>
+                <small id="micHint" data-i18n="voiceHint">Speak up to 5 seconds</small>
+              </span>
+              <span class="mic-timer" id="micTimer" hidden>0.0s</span>
+            </button>
+            <div class="voice-chip" id="voiceChip" hidden>
+              <span aria-hidden="true">🎤</span>
+              <span id="voiceChipText"></span>
+              <button type="button" id="voiceRemove" class="chip-x" aria-label="Remove" data-i18n-aria="voiceDelete">✕</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="home-right">
+          <section class="card radar-card" id="radarCard" data-state="idle" aria-label="Offline mesh radar">
+            <div class="radar" aria-hidden="true">
+              <span class="radar-sweep"></span>
+              <span class="blip b1"></span>
+              <span class="blip b2"></span>
+            </div>
+            <div class="radar-info">
+              <h2 class="card-title" data-i18n="radarTitle">Offline Mesh Radar</h2>
+              <p class="radar-text" id="radarText" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <section class="card active-card" id="activeCard" aria-live="polite"></section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GUIDES ================= -->
+    <section id="view-guides" class="view" aria-label="Guides">
+      <h1 class="view-title" data-i18n="guidesFirstAid">First Aid</h1>
+      <div class="aid-grid" id="aidGrid"></div>
+
+      <h1 class="view-title" data-i18n="guidesHelplines">Emergency Helplines</h1>
+      <div class="card list-card" id="helplineList"></div>
+
+      <h1 class="view-title" data-i18n="guidesShelters">Hospitals &amp; Shelters</h1>
+      <p class="hint" data-i18n="mapNote">Tap a number to call. Map links need internet.</p>
+      <div id="districtList"></div>
+
+      <div class="card shelter-card">
+        <h2 class="card-title">🏫 <span data-i18n="guidesShelterTips">Shelter Points</span></h2>
+        <ol class="steps" id="shelterSteps"></ol>
+      </div>
+    </section>
+
+    <!-- ================= MY SOS ================= -->
+    <section id="view-alerts" class="view" aria-label="My SOS">
+      <h1 class="view-title" data-i18n="mySosTitle">My SOS Queue &amp; History</h1>
+      <a class="dash-link" href="./dashboard.html" target="_blank" rel="noopener">
+        <span aria-hidden="true">🖥️</span>
+        <span>
+          <strong data-i18n="rescueDashboard">Open Rescue Command Dashboard</strong>
+          <small data-i18n="dashboardHint">Open on a laptop or second screen. It receives SOS live.</small>
+        </span>
+      </a>
+      <div class="alert-actions">
+        <button type="button" id="retryBtn" class="btn" data-i18n="retryNow">Send now</button>
+        <button type="button" id="clearBtn" class="btn" data-i18n="clearDone">Clear delivered</button>
+      </div>
+      <div id="alertList" class="alert-list"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Main navigation">
+    <button type="button" class="tab active" data-tab="sos" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5M12 15.8v.4"/></svg>
+      <span data-i18n="tabSos">SOS</span>
+    </button>
+    <button type="button" class="tab" data-tab="guides">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M12 7.5v7M8.5 11h7"/></svg>
+      <span data-i18n="tabGuides">Guides</span>
+    </button>
+    <button type="button" class="tab" data-tab="alerts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg>
+      <span data-i18n="tabAlerts">My SOS</span>
+      <span class="tab-badge" id="alertBadge" hidden>0</span>
+    </button>
+  </nav>
+
+  <!-- ================= SOS COUNTDOWN ================= -->
+  <div id="countdown" class="overlay" hidden>
+    <div class="cd-box" role="alertdialog" aria-modal="true" aria-labelledby="cdTitle">
+      <p id="cdTitle" class="cd-title" data-i18n="countdownTitle">Sending SOS</p>
+      <div class="cd-ring">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="cd-track" cx="100" cy="100" r="88"></circle>
+          <circle class="cd-bar" id="cdBar" cx="100" cy="100" r="88"></circle>
+        </svg>
+        <span class="cd-num" id="cdNum" aria-live="assertive">3</span>
+      </div>
+      <p class="cd-cat" id="cdCat"></p>
+      <div class="slide-cancel" id="slideTrack">
+        <span class="slide-label" data-i18n="countdownCancel">Slide to cancel</span>
+        <div class="slide-knob" id="slideKnob" aria-hidden="true">✕</div>
+      </div>
+      <button type="button" class="cd-tap" id="cdTap" data-i18n="countdownTapCancel">or tap here to cancel</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./js/i18n.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
