@@ -2,6 +2,13 @@
 
 Offline-first emergency app for Poonch, Rajouri and the border belts. It has no build step and no dependencies. Total size is about 150 KB, so any phone or laptop can run it.
 
+## Demo link (for judges)
+
+- SOS app: https://kairox-holic.github.io/border-belt-sos/
+- Rescue Command Dashboard: https://kairox-holic.github.io/border-belt-sos/dashboard.html
+
+The link uses HTTPS, so the microphone (voice note) and offline install work on a phone. This free static host has no relay server. For the demo, open the SOS app and the dashboard in two tabs of the same browser (or on the same device). They talk through the browser mesh channel. For the phone-to-laptop relay server demo, run `node server.mjs` on the laptop as shown below.
+
 ## Run it
 
 ```bash
